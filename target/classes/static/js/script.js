@@ -13,12 +13,16 @@ if (intro) {
   let finished = false;
   let introTimeline;
   let particleFrame;
+  let introWatchdog;
+  let titleSafetyTimer;
 
   document.body.classList.add('intro-active');
 
   function finishIntro() {
     if (finished) return;
     finished = true;
+    window.clearTimeout(introWatchdog);
+    window.clearTimeout(titleSafetyTimer);
     if (introTimeline) introTimeline.kill();
     if (particleFrame) cancelAnimationFrame(particleFrame);
     intro.classList.add('intro-finished');
@@ -36,7 +40,8 @@ if (intro) {
   }, { once: false });
 
   if (motionPreference.matches) {
-    finishIntro();
+    intro.classList.add('intro-reduced-motion');
+    window.setTimeout(finishIntro, 1600);
   } else {
     const canvas = intro.querySelector('.intro-particles');
     const ctx = canvas.getContext('2d');
@@ -69,7 +74,8 @@ if (intro) {
     sizeParticles(); drawParticles();
     window.addEventListener('resize', sizeParticles, { passive: true });
 
-    if (window.gsap) {
+    try {
+    if (window.gsap && typeof window.gsap.timeline === 'function') {
       gsap.set([dot, flare], { scale: 0, opacity: 0 });
       gsap.set(nameLetters, { yPercent: 115, opacity: 0, filter: 'blur(12px)' });
       gsap.set(portfolioLetters, { yPercent: 80, opacity: 0, filter: 'blur(8px)' });
@@ -88,8 +94,26 @@ if (intro) {
         .to(intro, { autoAlpha: 0, duration: 0.68, ease: 'power2.inOut' }, 4.0);
     } else {
       intro.classList.add('intro-fallback');
-      window.setTimeout(finishIntro, 4900);
+      window.setTimeout(finishIntro, 6200);
     }
+    } catch (error) {
+      if (introTimeline) introTimeline.kill();
+      [dot, flare, sweep, skipIntro, ...nameLetters, ...portfolioLetters].forEach(element => element.removeAttribute('style'));
+      intro.classList.add('intro-fallback');
+      window.setTimeout(finishIntro, 6200);
+    }
+    // If an animation library partially loads or a timeline stalls, never leave the intro stuck.
+    introWatchdog = window.setTimeout(finishIntro, 7500);
+    // Keep the full name visible even if a browser pauses or drops the letter animations.
+    titleSafetyTimer = window.setTimeout(() => {
+      if (finished) return;
+      nameLetters.forEach(letter => {
+        letter.style.animation = 'none';
+        letter.style.opacity = '1';
+        letter.style.transform = 'none';
+        letter.style.filter = 'none';
+      });
+    }, 2800);
   }
 }
 

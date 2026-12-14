@@ -256,7 +256,7 @@ body.intro-active>header,body.intro-active>main,body.intro-active>footer{visibil
 .intro-dot{position:absolute;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#fff;box-shadow:0 0 14px 5px #fff,0 0 46px 14px #ee334455;opacity:0}
 .intro-flare{position:absolute;top:50%;left:50%;width:min(58vw,620px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#f7f7f725 0%,#ff1e2d10 24%,transparent 69%);filter:blur(11px);opacity:0;pointer-events:none}
 .intro-name,.intro-portfolio{position:relative;margin:0;overflow:hidden;font-family:var(--sans);font-weight:800;text-transform:uppercase}
-.intro-name{display:flex;gap:.025em;font-size:clamp(68px,16vw,178px);line-height:.98;letter-spacing:-.085em;text-shadow:0 0 36px #ffffff1c}
+.intro-name{display:flex;gap:.025em;overflow:visible;padding:.08em 0 .12em;font-size:clamp(68px,16vw,178px);line-height:1.12;letter-spacing:-.085em;text-shadow:0 0 36px #ffffff1c}
 .intro-name span,.intro-portfolio span{display:inline-block;opacity:0;transform:translateY(100%);filter:blur(10px);will-change:transform,opacity,filter}
 .intro-name span:nth-child(3){color:#f3f3f3}
 .intro-portfolio{display:flex;gap:.13em;margin-top:24px;padding-left:.13em;color:#e6e8ec;font:500 clamp(11px,1.8vw,16px)/1 var(--mono);letter-spacing:.3em}
