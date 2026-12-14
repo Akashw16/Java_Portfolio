@@ -15,6 +15,7 @@ if (intro) {
   let particleFrame;
   let introWatchdog;
   let titleSafetyTimer;
+  let portfolioSafetyTimer;
 
   document.body.classList.add('intro-active');
 
@@ -23,6 +24,7 @@ if (intro) {
     finished = true;
     window.clearTimeout(introWatchdog);
     window.clearTimeout(titleSafetyTimer);
+    window.clearTimeout(portfolioSafetyTimer);
     if (introTimeline) introTimeline.kill();
     if (particleFrame) cancelAnimationFrame(particleFrame);
     intro.classList.add('intro-finished');
@@ -31,7 +33,7 @@ if (intro) {
       intro.hidden = true;
       document.dispatchEvent(new Event('portfolio:intro-finished'));
       document.querySelector('#home h1')?.focus({ preventScroll: true });
-    }, motionPreference.matches ? 0 : 650);
+    }, motionPreference.matches ? 0 : 450);
   }
 
   skipIntro.addEventListener('click', finishIntro);
@@ -47,11 +49,11 @@ if (intro) {
     const ctx = canvas.getContext('2d');
     let particles = [];
     function sizeParticles() {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(innerWidth * ratio);
       canvas.height = Math.round(innerHeight * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      particles = Array.from({ length: innerWidth < 700 ? 22 : 42 }, () => ({
+      particles = Array.from({ length: innerWidth < 700 ? 16 : 28 }, () => ({
         x: Math.random() * innerWidth,
         y: Math.random() * innerHeight,
         r: Math.random() * 1.2 + 0.25,
@@ -77,33 +79,33 @@ if (intro) {
     try {
     if (window.gsap && typeof window.gsap.timeline === 'function') {
       gsap.set([dot, flare], { scale: 0, opacity: 0 });
-      gsap.set(nameLetters, { yPercent: 115, opacity: 0, filter: 'blur(12px)' });
-      gsap.set(portfolioLetters, { yPercent: 80, opacity: 0, filter: 'blur(8px)' });
+      gsap.set(nameLetters, { yPercent: 110, opacity: 0 });
+      gsap.set(portfolioLetters, { yPercent: 75, opacity: 0 });
       gsap.set(sweep, { scaleX: 0, opacity: 0 });
       introTimeline = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: finishIntro });
       introTimeline
-        .to(skipIntro, { autoAlpha: 1, duration: 0.35 }, 0.45)
-        .to(dot, { scale: 1, opacity: 1, duration: 0.5 }, 0.72)
-        .to(dot, { scale: 3.8, opacity: 0, duration: 0.8, ease: 'power2.in' }, 1.05)
-        .to(flare, { scale: 1, opacity: 1, duration: 0.55 }, 1.12)
-        .to(nameLetters, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 0.62, stagger: 0.09, ease: 'power4.out' }, 1.48)
-        .to(nameLetters, { x: (i) => (i % 2 ? 2 : -2), duration: 0.055, yoyo: true, repeat: 1, stagger: 0.018 }, 2.2)
-        .to(sweep, { scaleX: 1, opacity: 0.9, duration: 0.42 }, 2.48)
-        .to(portfolioLetters, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 0.45, stagger: 0.035 }, 2.78)
-        .to(sweep, { opacity: 0, duration: 0.35 }, 3.2)
-        .to(intro, { autoAlpha: 0, duration: 0.68, ease: 'power2.inOut' }, 4.0);
+        .to(skipIntro, { autoAlpha: 1, duration: 0.25 }, 0.2)
+        .to(dot, { scale: 1, opacity: 1, duration: 0.35 }, 0.4)
+        .to(dot, { scale: 3.8, opacity: 0, duration: 0.55, ease: 'power2.in' }, 0.65)
+        .to(flare, { scale: 1, opacity: 1, duration: 0.4 }, 0.72)
+        .to(nameLetters, { yPercent: 0, opacity: 1, duration: 0.45, stagger: 0.06, ease: 'power4.out' }, 1.0)
+        .to(nameLetters, { x: i => (i % 2 ? 2 : -2), duration: 0.04, yoyo: true, repeat: 1, stagger: 0.012 }, 1.75)
+        .to(sweep, { scaleX: 1, opacity: 0.9, duration: 0.3 }, 1.7)
+        .to(portfolioLetters, { yPercent: 0, opacity: 1, duration: 0.38, stagger: 0.025 }, 1.85)
+        .to(sweep, { opacity: 0, duration: 0.2 }, 2.6)
+        .to(intro, { autoAlpha: 0, duration: 0.45, ease: 'power2.inOut' }, 3.0);
     } else {
       intro.classList.add('intro-fallback');
-      window.setTimeout(finishIntro, 6200);
+      window.setTimeout(finishIntro, 3400);
     }
     } catch (error) {
       if (introTimeline) introTimeline.kill();
       [dot, flare, sweep, skipIntro, ...nameLetters, ...portfolioLetters].forEach(element => element.removeAttribute('style'));
       intro.classList.add('intro-fallback');
-      window.setTimeout(finishIntro, 6200);
+      window.setTimeout(finishIntro, 3400);
     }
     // If an animation library partially loads or a timeline stalls, never leave the intro stuck.
-    introWatchdog = window.setTimeout(finishIntro, 7500);
+    introWatchdog = window.setTimeout(finishIntro, 5000);
     // Keep the full name visible even if a browser pauses or drops the letter animations.
     titleSafetyTimer = window.setTimeout(() => {
       if (finished) return;
@@ -113,7 +115,16 @@ if (intro) {
         letter.style.transform = 'none';
         letter.style.filter = 'none';
       });
-    }, 2800);
+    }, 2000);
+    portfolioSafetyTimer = window.setTimeout(() => {
+      if (finished) return;
+      portfolioLetters.forEach(letter => {
+        letter.style.animation = 'none';
+        letter.style.opacity = '1';
+        letter.style.transform = 'none';
+        letter.style.filter = 'none';
+      });
+    }, 2500);
   }
 }
 
