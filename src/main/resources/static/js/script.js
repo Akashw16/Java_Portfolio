@@ -43,7 +43,13 @@ if (intro) {
 
   if (motionPreference.matches) {
     intro.classList.add('intro-reduced-motion');
-    window.setTimeout(finishIntro, 1600);
+    // Reduced-motion users still get the title card; reveal it without transforms.
+    [...nameLetters, ...portfolioLetters].forEach(letter => {
+      letter.style.opacity = '1';
+      letter.style.transform = 'none';
+      letter.style.filter = 'none';
+    });
+    window.setTimeout(finishIntro, 2400);
   } else {
     const canvas = intro.querySelector('.intro-particles');
     const ctx = canvas.getContext('2d');
@@ -105,7 +111,12 @@ if (intro) {
       window.setTimeout(finishIntro, 3400);
     }
     // If an animation library partially loads or a timeline stalls, never leave the intro stuck.
-    introWatchdog = window.setTimeout(finishIntro, 5000);
+    introWatchdog = window.setTimeout(() => {
+      if (finished) return;
+      nameLetters.forEach(letter => { letter.style.opacity = '1'; letter.style.transform = 'none'; });
+      portfolioLetters.forEach(letter => { letter.style.opacity = '1'; letter.style.transform = 'none'; });
+      window.setTimeout(finishIntro, 700);
+    }, 5000);
     // Keep the full name visible even if a browser pauses or drops the letter animations.
     titleSafetyTimer = window.setTimeout(() => {
       if (finished) return;
