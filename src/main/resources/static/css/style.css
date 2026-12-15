@@ -214,7 +214,7 @@ main>section>*:not(#particles):not(.hero-grid):not(.scroll){position:relative;z-
 .copy-status{min-height:20px;margin:0!important;color:#57c589!important;font:11px var(--mono)!important}
 #scrollProgress{position:fixed;top:0;left:0;z-index:1500;width:100%;height:3px;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#b8212e,#ff625c);box-shadow:0 0 10px #f33b4540;pointer-events:none}
 body.intro-active #scrollProgress{opacity:0}
-#backToTop{position:fixed;right:24px;bottom:24px;z-index:90;display:grid;width:44px;height:44px;place-items:center;border:1px solid #ff554f66;border-radius:50%;background:var(--surface);color:var(--red);box-shadow:0 8px 24px #0002;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s,background .2s}
+#backToTop{position:fixed;right:24px;bottom:100px;z-index:90;display:grid;width:44px;height:44px;place-items:center;border:1px solid #ff554f66;border-radius:50%;background:var(--surface);color:var(--red);box-shadow:0 8px 24px #0002;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s,background .2s}
 #backToTop .icon{width:19px;height:19px}
 #backToTop.visible{opacity:1;visibility:visible;transform:translateY(0)}
 #backToTop:hover{background:var(--red);color:#fff}
@@ -228,7 +228,7 @@ body.intro-active #cursorGlow{opacity:0}
  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 20px;margin-top:25px}.hero-stats small{font-size:8px}
  .terminal-section .section-heading{align-items:start}.terminal-bar{padding:10px 12px}.terminal-body{padding:16px 13px}.terminal-mode{font-size:8px}#terminalForm{gap:6px;padding:9px}.terminal-prompt{font-size:9px!important}.terminal-run{padding:6px 8px}
  .skills-explorer{margin-top:25px;padding:17px}.explorer-heading{align-items:start;flex-direction:column;gap:8px}.explorer-heading h3{font-size:20px}.explorer-heading>p{font-size:12px}.explorer-panel{grid-template-columns:1fr;gap:19px}.explorer-tabs{gap:6px}.explorer-tab{padding:8px 9px;font-size:10px}
- #backToTop{right:15px;bottom:16px;width:40px;height:40px}
+ #backToTop{right:15px;bottom:100px;width:40px;height:40px}
 }
 @media(hover:none),(pointer:coarse),(max-width:700px){#cursorGlow{display:none!important}}
 @media(prefers-reduced-motion:reduce){#cursorGlow,#backToTop,.copy-email{transition:none}}
@@ -282,7 +282,7 @@ body.intro-active main .hero-visual,body.intro-active main .orbit,body.intro-act
 @keyframes intro-letter{from{opacity:0;transform:translateY(115%)}to{opacity:1;transform:translateY(0)}}
 @keyframes intro-streak{0%{opacity:0;transform:translateX(-50%) scaleX(0)}35%{opacity:1}100%{opacity:0;transform:translateX(-50%) scaleX(1)}}
 @media(max-width:600px){.intro-name{font-size:clamp(64px,19vw,112px)}.intro-portfolio{margin-top:19px;font-size:10px;letter-spacing:.22em}.intro-sweep{width:84vw}}
-@media(prefers-reduced-motion:reduce){.cinematic-intro{display:none!important}body.intro-active{overflow:auto}body.intro-active>header,body.intro-active>main,body.intro-active>footer{visibility:visible}}
+@media(prefers-reduced-motion:reduce){.cinematic-intro{display:grid!important;animation:none!important;transition:none!important}.cinematic-intro.intro-reduced-motion .intro-name span,.cinematic-intro.intro-reduced-motion .intro-portfolio span{opacity:1!important;transform:none!important;filter:none!important}.cinematic-intro.intro-reduced-motion .intro-dot,.cinematic-intro.intro-reduced-motion .intro-flare,.cinematic-intro.intro-reduced-motion .intro-sweep{display:none!important}.cinematic-intro.intro-reduced-motion .intro-skip{opacity:1;visibility:visible}body.intro-active{overflow:hidden}body.intro-active>header,body.intro-active>main,body.intro-active>footer{visibility:hidden}}
 
 /* Portrait-led portfolio refinements */
 :root{--display:'Space Grotesk',Manrope,Arial,sans-serif;--mono:'JetBrains Mono','DM Mono',monospace}
